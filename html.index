@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poetry Train 2026 - Gregory Corso Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3d3d3d 100%);
+            color: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .header .dates {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            background: white;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .intro h2 {
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 0.5rem;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .journey {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .day-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .day-card h3 {
+            color: #1a1a1a;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .day-card .city {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .day-card .activities {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .day-card .activities li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .day-card .activities li:last-child {
+            border-bottom: none;
+        }
+
+        .signup-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3d3d3d 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .signup-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: #ffd700;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .submit-btn {
+            background: #ffd700;
+            color: #1a1a1a;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .success-message {
+            display: none;
+            background: #4CAF50;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .about-erik {
+            background: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 5px solid #ffd700;
+        }
+
+        .about-erik h3 {
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #1a1a1a;
+            color: white;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header .subtitle {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .intro, .signup-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Poetry Train 2026</h1>
+        <div class="subtitle">A Journey Through the Life and Work of Gregory Corso</div>
+        <div class="dates">11-12 May 2026 | London → Paris</div>
+    </div>
+
+    <div class="container">
+        <div class="intro">
+            <h2>About Poetry Train</h2>
+            <p>
+                Poetry Train 2026 is an immersive literary journey following the footsteps of Gregory Corso 
+                and the Beat Generation from London's underground poetry scene to Paris's legendary Beat Hotel. 
+                This two-day adventure combines poetry walks, workshops, film screenings, and late-night 
+                readings in the very places where the Beats revolutionized literature.
+            </p>
+            <p>
+                Travel by train through the heart of Europe, connecting two cities that shaped countercultural 
+                history. Experience intimate performances, discover hidden literary landmarks, and join fellow 
+                poetry lovers in celebrating the raw, unfiltered spirit of Beat poetry. This isn't just a trip—it's 
+                a transformation through verse, rebellion, and artistic freedom.
+            </p>
+        </div>
+
+        <div class="journey">
+            <div class="day-card">
+                <h3>DAY 1</h3>
+                <div class="city">London</div>
+                <p><strong>11 May 2026</strong></p>
+                <ul class="activities">
+                    <li><strong>10:00 - 12:30</strong> Beat Soho Walking Tour<br>
+                        <em>Discover where Allen Ginsberg performed "Howl" and explore the underground poetry scene of 1960s Soho</em>
+                    </li>
+                    <li><strong>14:00 - 16:00</strong> "Writing the Raw" Workshop<br>
+                        <em>Spontaneous prose techniques inspired by Corso & Kerouac at The Poetry Society</em>
+                    </li>
+                    <li><strong>17:30 - 19:30</strong> Film Screening<br>
+                        <em>"The Beat Generation: An American Dream" + Q&A with Beat scholars</em>
+                    </li>
+                    <li><strong>21:00 - 23:30</strong> Jazz & Poetry Night<br>
+                        <em>Ronnie Scott's Jazz Club - Open mic, live improvisation & spontaneous verse</em>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="day-card">
+                <h3>DAY 2</h3>
+                <div class="city">Paris</div>
+                <p><strong>12 May 2026</strong></p>
+                <ul class="activities">
+                    <li><strong>07:15 - 09:45</strong> The Poetry Train Journey<br>
+                        <em>Eurostar from London St Pancras to Paris Gare du Nord - Onboard readings & discussions</em>
+                    </li>
+                    <li><strong>11:00 - 13:30</strong> Beat Hotel Pilgrimage<br>
+                        <em>Walking tour: Rue Gît-le-Cœur, Latin Quarter, Café de Flore - Where Corso, Ginsberg & Burroughs lived and wrote</em>
+                    </li>
+                    <li><strong>15:00 - 17:00</strong> "Gasoline & Reality" Symposium<br>
+                        <em>Academic talks on Corso's Paris years and Beat influence on European literature</em>
+                    </li>
+                    <li><strong>19:00 - 21:00</strong> Shakespeare & Company Reading<br>
+                        <em>The legendary bookstore - Participant readings, featured poets, wine & conversation</em>
+                    </li>
+                    <li><strong>22:00 - late</strong> Beat Generation Celebration<br>
+                        <em>Le Caveau de la Huchette - Jazz, poetry, dancing into the Parisian night</em>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="about-erik">
+            <h3>A Project by Erik van Loon</h3>
+            <p>
+                Poetry Train is an initiative by Erik van Loon, who keeps the legacy of the Beat Generation 
+                alive with passion and dedication. This project brings together literature, travel, and 
+                community in an unforgettable experience.
+            </p>
+        </div>
+
+        <div class="signup-section">
+            <h2>Sign Up for Poetry Train 2026</h2>
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="form-group">
+                    <label for="participation">I want to participate in:</label>
+                    <select id="participation" name="participation">
+                        <option value="both">Both Days (London & Paris)</option>
+                        <option value="day1">Day 1 Only - London</option>
+                        <option value="day2">Day 2 Only - Paris</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Tell us why you want to participate (optional)</label>
+                    <textarea id="message" name="message" placeholder="What draws you to Gregory Corso and the Beat Generation?"></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter" style="margin-bottom: 0;">I want to receive updates about Poetry Train</label>
+                </div>
+
+                <button class="submit-btn" onclick="handleSubmit()">Sign Up</button>
+
+                <div class="success-message" id="successMessage">
+                    Thank you for your registration! We will contact you as soon as possible.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Poetry Train | A Project by Erik van Loon</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">
+            "Poetry is the way we help give name to the nameless so it can be thought." - Gregory Corso
+        </p>
+    </footer>
+
+    <script>
+        function handleSubmit() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const participation = document.getElementById('participation').value;
+            const message = document.getElementById('message').value;
+            const newsletter = document.getElementById('newsletter').checked;
+
+            // Validation
+            if (!name || !email) {
+                alert('Please fill in your name and email address.');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            // Here you would normally send the data to a server
+            console.log('Registration:', {
+                name,
+                email,
+                phone,
+                participation,
+                message,
+                newsletter
+            });
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+
+            // Reset form
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('participation').value = 'both';
+            document.getElementById('message').value = '';
+            document.getElementById('newsletter').checked = false;
+
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        }
+
+        // Enter toets support
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && event.target.tagName !== 'TEXTAREA') {
+                event.preventDefault();
+                handleSubmit();
+            }
+        });
+    </script>
+</body>
+</html>
